@@ -4,8 +4,8 @@ if(APPLE)
   set(SDK_URL file://${CMAKE_CURRENT_LIST_DIR}/../Agora_RTM_OC_SDK_v2.2.5.zip)
   set(SDK_URL_HASH MD5=4d6269ec44a26a707e697979392ca929)
 else()
-  set(SDK_URL file://${CMAKE_CURRENT_LIST_DIR}/../Agora_RTM_C++_SDK_for_Linux_v2.2.4.zip)
-  set(SDK_URL_HASH MD5=40544932746f16945fbb31128eb0816f)
+  set(SDK_URL file://${CMAKE_CURRENT_LIST_DIR}/../Agora_RTM_C++_SDK_for_Linux_v2.2.5.zip)
+  set(SDK_URL_HASH MD5=cc7863ebbb0e709d7ace8582b4c206f8)
 endif()
 ExternalProject_Add(agora_rtm_sdk_download
   URL               ${SDK_URL}
