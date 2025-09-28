@@ -5,6 +5,7 @@
 #include "IAgoraRtmLock.h"
 #include "IAgoraRtmHistory.h"
 #include "IAgoraStreamChannel.h"
+#include "bridge/RtmEventHandlerBridge.hh"
 
 using namespace agora;
 using namespace agora::rtm;
@@ -18,14 +19,43 @@ using namespace agora::rtm;
 
 struct C_RtmConfig *C_RtmConfig_New()
 {
-    return (C_RtmConfig *)(new RtmConfig());
+    struct C_RtmConfig *config = (struct C_RtmConfig *)malloc(sizeof(struct C_RtmConfig));
+    if (!config) {
+        return nullptr;
+    }
+
+    memset(config, 0, sizeof(struct C_RtmConfig));
+    
+    return config;
 }
 void C_RtmConfig_Delete(struct C_RtmConfig *this_)
 {
-    delete (RtmConfig *)(this_);
+    if (this_) {
+        free(this_);
+    }
 }
 
 #pragma region C_IRtmEventHandler
+
+struct C_IRtmEventHandler *C_IRtmEventHandler_New(void *userData)
+{
+    struct C_IRtmEventHandler *handler = (struct C_IRtmEventHandler *)malloc(sizeof(struct C_IRtmEventHandler));
+    if (!handler) {
+        return NULL;
+    }
+    
+    memset(handler, 0, sizeof(struct C_IRtmEventHandler));
+    handler->userData = userData;
+    
+    return handler;
+}
+
+void C_IRtmEventHandler_Delete(struct C_IRtmEventHandler *this_)
+{
+    if (this_) {
+        free(this_);
+    }
+}
 
 struct C_MessageEvent *C_MessageEvent_New()
 {
@@ -90,241 +120,41 @@ void C_StorageEvent_Delete(struct C_StorageEvent *this_)
     delete (agora::rtm::IRtmEventHandler::StorageEvent *)(this_);
 }
 
-void C_IRtmEventHandler_onMessageEvent(C_IRtmEventHandler *this_, const C_MessageEvent *event)
-{
-    ((IRtmEventHandler *)this_)->onMessageEvent(*(const IRtmEventHandler::MessageEvent *)event);
-}
-
-void C_IRtmEventHandler_onPresenceEvent(C_IRtmEventHandler *this_, const C_PresenceEvent *event)
-{
-    ((IRtmEventHandler *)this_)->onPresenceEvent(*(const IRtmEventHandler::PresenceEvent *)event);
-}
-
-void C_IRtmEventHandler_onTopicEvent(C_IRtmEventHandler *this_, const C_TopicEvent *event)
-{
-    ((IRtmEventHandler *)this_)->onTopicEvent(*(const IRtmEventHandler::TopicEvent *)event);
-}
-
-void C_IRtmEventHandler_onLockEvent(C_IRtmEventHandler *this_, const C_LockEvent *event)
-{
-    ((IRtmEventHandler *)this_)->onLockEvent(*(const IRtmEventHandler::LockEvent *)event);
-}
-
-void C_IRtmEventHandler_onStorageEvent(C_IRtmEventHandler *this_, const C_StorageEvent *event)
-{
-    ((IRtmEventHandler *)this_)->onStorageEvent(*(const IRtmEventHandler::StorageEvent *)event);
-}
-
-void C_IRtmEventHandler_onJoinResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onJoinResult(requestId, channelName, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onLeaveResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onLeaveResult(requestId, channelName, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onJoinTopicResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onJoinTopicResult(requestId, channelName, userId, topic, meta, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onLeaveTopicResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onLeaveTopicResult(requestId, channelName, userId, topic, meta, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onSubscribeTopicResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *userId, const char *topic, struct C_UserList succeedUsers, struct C_UserList failedUsers, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onSubscribeTopicResult(requestId, channelName, userId, topic, *(UserList *)&succeedUsers, *(UserList *)&failedUsers, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onConnectionStateChanged(C_IRtmEventHandler *this_, const char *channelName, enum C_RTM_CONNECTION_STATE state, enum C_RTM_CONNECTION_CHANGE_REASON reason)
-{
-    ((IRtmEventHandler *)this_)->onConnectionStateChanged(channelName, (RTM_CONNECTION_STATE)state, (RTM_CONNECTION_CHANGE_REASON)reason);
-}
-
-void C_IRtmEventHandler_onTokenPrivilegeWillExpire(C_IRtmEventHandler *this_, const char *channelName)
-{
-    ((IRtmEventHandler *)this_)->onTokenPrivilegeWillExpire(channelName);
-}
-
-void C_IRtmEventHandler_onSubscribeResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onSubscribeResult(requestId, channelName, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onPublishResult(C_IRtmEventHandler *this_, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onPublishResult(requestId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onLoginResult(C_IRtmEventHandler *this_, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onLoginResult(requestId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onSetChannelMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onSetChannelMetadataResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onUpdateChannelMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onUpdateChannelMetadataResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onRemoveChannelMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onRemoveChannelMetadataResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetChannelMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const C_Metadata *data, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetChannelMetadataResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, *(const Metadata *)data, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onSetUserMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onSetUserMetadataResult(requestId, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onUpdateUserMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onUpdateUserMetadataResult(requestId, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onRemoveUserMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onRemoveUserMetadataResult(requestId, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetUserMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *userId, const C_Metadata *data, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetUserMetadataResult(requestId, userId, *(const Metadata *)data, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onSubscribeUserMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onSubscribeUserMetadataResult(requestId, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onSetLockResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const char *lockName, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onSetLockResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, lockName, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onRemoveLockResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const char *lockName, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onRemoveLockResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, lockName, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onReleaseLockResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const char *lockName, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onReleaseLockResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, lockName, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onAcquireLockResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const char *lockName, enum C_RTM_ERROR_CODE errorCode, const char *errorDetails)
-{
-    ((IRtmEventHandler *)this_)->onAcquireLockResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, lockName, (RTM_ERROR_CODE)errorCode, errorDetails);
-}
-
-void C_IRtmEventHandler_onRevokeLockResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const char *lockName, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onRevokeLockResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, lockName, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetLocksResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, const struct C_LockDetail *lockDetailList, const size_t count, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetLocksResult(requestId, channelName, (RTM_CHANNEL_TYPE)channelType, (const LockDetail *)lockDetailList, count, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onWhoNowResult(C_IRtmEventHandler *this_, const uint64_t requestId, const struct C_UserState *userStateList, const size_t count, const char *nextPage, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onWhoNowResult(requestId, (const UserState *)userStateList, count, nextPage, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetOnlineUsersResult(C_IRtmEventHandler *this_, const uint64_t requestId, const struct C_UserState *userStateList, const size_t count, const char *nextPage, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetOnlineUsersResult(requestId, (const UserState *)userStateList, count, nextPage, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onWhereNowResult(C_IRtmEventHandler *this_, const uint64_t requestId, const struct C_ChannelInfo *channels, const size_t count, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onWhereNowResult(requestId, (const ChannelInfo *)channels, count, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetUserChannelsResult(C_IRtmEventHandler *this_, const uint64_t requestId, const struct C_ChannelInfo *channels, const size_t count, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetUserChannelsResult(requestId, (const ChannelInfo *)channels, count, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onPresenceSetStateResult(C_IRtmEventHandler *this_, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onPresenceSetStateResult(requestId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onPresenceRemoveStateResult(C_IRtmEventHandler *this_, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onPresenceRemoveStateResult(requestId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onPresenceGetStateResult(C_IRtmEventHandler *this_, const uint64_t requestId, const struct C_UserState *state, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onPresenceGetStateResult(requestId, *(const UserState *)state, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onLogoutResult(C_IRtmEventHandler *this_, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onLogoutResult(requestId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onRenewTokenResult(C_IRtmEventHandler *this_, const uint64_t requestId, enum C_RTM_SERVICE_TYPE serverType, const char *channelName, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onRenewTokenResult(requestId, (RTM_SERVICE_TYPE)serverType, channelName, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onPublishTopicMessageResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *topic, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onPublishTopicMessageResult(requestId, channelName, topic, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onUnsubscribeTopicResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *topic, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onUnsubscribeTopicResult(requestId, channelName, topic, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetSubscribedUserListResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *channelName, const char *topic, struct C_UserList users, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetSubscribedUserListResult(requestId, channelName, topic, *(UserList *)&users, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onUnsubscribeUserMetadataResult(C_IRtmEventHandler *this_, const uint64_t requestId, const char *userId, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onUnsubscribeUserMetadataResult(requestId, userId, (RTM_ERROR_CODE)errorCode);
-}
-
-void C_IRtmEventHandler_onGetHistoryMessagesResult(C_IRtmEventHandler *this_, const uint64_t requestId, const struct C_HistoryMessage *messageList, const size_t count, const uint64_t newStart, enum C_RTM_ERROR_CODE errorCode)
-{
-    ((IRtmEventHandler *)this_)->onGetHistoryMessagesResult(requestId, (const HistoryMessage *)messageList, count, newStart, (RTM_ERROR_CODE)errorCode);
-}
-
 #pragma endregion C_IRtmEventHandler
+
+struct C_IRtmClientWrapper {
+    IRtmClient* client;
+    RtmEventHandlerBridge* bridge;
+};
 
 #pragma region C_IRtmClient
 int agora_rtm_client_release(C_IRtmClient *this_) {
     if (!this_) {
         return -1;
     }
-    return ((IRtmClient *)this_)->release();
+    
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+
+    if (wrapper->client) {
+        wrapper->client->release();
+        wrapper->client = nullptr;
+    }
+    
+    if (wrapper->bridge) {
+        delete wrapper->bridge;
+        wrapper->bridge = nullptr;
+    }
+    
+    delete wrapper;
+    return 0;
 }
 
 int agora_rtm_client_login(C_IRtmClient *this_, const char *token, uint64_t *requestId) {
     if (!this_ || !token || !requestId) {
         return -1;
     }
-    ((IRtmClient *)this_)->login(token, *requestId);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    wrapper->client->login(token, *requestId);
     return 0;
 }
 
@@ -332,7 +162,8 @@ int agora_rtm_client_logout(C_IRtmClient *this_, uint64_t *requestId) {
     if (!this_ || !requestId) {
         return -1;
     }
-    ((IRtmClient *)this_)->logout(*requestId);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    wrapper->client->logout(*requestId);
     return 0;
 }
 
@@ -340,35 +171,40 @@ C_IRtmStorage *agora_rtm_client_get_storage(C_IRtmClient *this_) {
     if (!this_) {
         return nullptr;
     }
-    return (C_IRtmStorage *)((IRtmClient *)this_)->getStorage();
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    return (C_IRtmStorage *)wrapper->client->getStorage();
 }
 
 C_IRtmLock *agora_rtm_client_get_lock(C_IRtmClient *this_) {
     if (!this_) {
         return nullptr;
     }
-    return (C_IRtmLock *)((IRtmClient *)this_)->getLock();
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    return (C_IRtmLock *)wrapper->client->getLock();
 }
 
 C_IRtmPresence *agora_rtm_client_get_presence(C_IRtmClient *this_) {
     if (!this_) {
         return nullptr;
     }
-    return (C_IRtmPresence *)((IRtmClient *)this_)->getPresence();
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    return (C_IRtmPresence *)wrapper->client->getPresence();
 }
 
 C_IRtmHistory *agora_rtm_client_get_history(C_IRtmClient *this_) {
     if (!this_) {
         return nullptr;
     }
-    return (C_IRtmHistory *)((IRtmClient *)this_)->getHistory();
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    return (C_IRtmHistory *)wrapper->client->getHistory();
 }
 
 int agora_rtm_client_renew_token(C_IRtmClient *this_, const char *token, uint64_t *requestId) {
     if (!this_ || !token || !requestId) {
         return -1;
     }
-    ((IRtmClient *)this_)->renewToken(token, *requestId);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    wrapper->client->renewToken(token, *requestId);
     return 0;
 }
 
@@ -383,7 +219,8 @@ int agora_rtm_client_publish(C_IRtmClient *this_, const char *channelName, const
     opt.customType = option->customType;
     opt.storeInHistory = option->storeInHistory;
 
-    ((IRtmClient *)this_)->publish(channelName, message, length, opt, *requestId);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    wrapper->client->publish(channelName, message, length, opt, *requestId);
     return 0;
 }
 
@@ -398,7 +235,8 @@ int agora_rtm_client_subscribe(C_IRtmClient *this_, const char *channelName, con
     opt.withLock = options->withLock;
     opt.beQuiet = options->beQuiet;
     
-    ((IRtmClient *)this_)->subscribe(channelName, opt, *requestId);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    wrapper->client->subscribe(channelName, opt, *requestId);
     return 0;
 }
 
@@ -406,7 +244,8 @@ int agora_rtm_client_unsubscribe(C_IRtmClient *this_, const char *channelName, u
     if (!this_ || !channelName || !requestId) {
         return -1;
     }
-    ((IRtmClient *)this_)->unsubscribe(channelName, *requestId);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    wrapper->client->unsubscribe(channelName, *requestId);
     return 0;
 }
 
@@ -414,14 +253,16 @@ C_IStreamChannel *agora_rtm_client_create_stream_channel(C_IRtmClient *this_, co
     if (!this_ || !channelName || !errorCode) {
         return nullptr;
     }
-    return (C_IStreamChannel *)((IRtmClient *)this_)->createStreamChannel(channelName, *errorCode);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    return (C_IStreamChannel *)wrapper->client->createStreamChannel(channelName, *errorCode);
 }
 
 int agora_rtm_client_set_parameters(C_IRtmClient *this_, const char *parameters) {
     if (!this_ || !parameters) {
         return -1;
     }
-    return ((IRtmClient *)this_)->setParameters(parameters);
+    C_IRtmClientWrapper* wrapper = (C_IRtmClientWrapper*)this_;
+    return wrapper->client->setParameters(parameters);
 }
 #pragma endregion C_IRtmClient
 
@@ -429,7 +270,59 @@ C_IRtmClient *agora_rtm_client_create(const struct C_RtmConfig *config, int *err
     if (!config || !errorCode) {
         return nullptr;
     }
-    return (C_IRtmClient *)createAgoraRtmClient(*(const RtmConfig *)config, *errorCode);
+    
+    RtmConfig rtmConfig;
+    rtmConfig.appId = config->appId;
+    rtmConfig.userId = config->userId;
+    rtmConfig.areaCode = (agora::rtm::RTM_AREA_CODE)config->areaCode;
+    rtmConfig.protocolType = (agora::rtm::RTM_PROTOCOL_TYPE)config->protocolType;
+    rtmConfig.presenceTimeout = config->presenceTimeout;
+    rtmConfig.heartbeatInterval = config->heartbeatInterval;
+    rtmConfig.context = config->context;
+    rtmConfig.useStringUserId = config->useStringUserId;
+    rtmConfig.ispPolicyEnabled = config->ispPolicyEnabled;
+    rtmConfig.multipath = config->multipath;
+    
+    rtmConfig.logConfig.filePath = config->logConfig.filePath;
+    rtmConfig.logConfig.fileSizeInKB = config->logConfig.fileSizeInKB;
+    rtmConfig.logConfig.level = (agora::rtm::RTM_LOG_LEVEL)config->logConfig.level;
+    
+    rtmConfig.proxyConfig.proxyType = (agora::rtm::RTM_PROXY_TYPE)config->proxyConfig.proxyType;
+    rtmConfig.proxyConfig.server = config->proxyConfig.server;
+    rtmConfig.proxyConfig.port = config->proxyConfig.port;
+    rtmConfig.proxyConfig.account = config->proxyConfig.account;
+    rtmConfig.proxyConfig.password = config->proxyConfig.password;
+    
+    rtmConfig.encryptionConfig.encryptionMode = (agora::rtm::RTM_ENCRYPTION_MODE)config->encryptionConfig.encryptionMode;
+    rtmConfig.encryptionConfig.encryptionKey = config->encryptionConfig.encryptionKey;
+    memcpy(rtmConfig.encryptionConfig.encryptionSalt, config->encryptionConfig.encryptionSalt, 32);
+    
+    rtmConfig.privateConfig.serviceType = (agora::rtm::RTM_SERVICE_TYPE)config->privateConfig.serviceType;
+    if (config->privateConfig.accessPointHosts) {
+        rtmConfig.privateConfig.accessPointHosts = config->privateConfig.accessPointHosts;
+    } else {
+        rtmConfig.privateConfig.accessPointHosts = nullptr;
+    }
+    rtmConfig.privateConfig.accessPointHostsCount = config->privateConfig.accessPointHostsCount;
+
+    RtmEventHandlerBridge* bridge = nullptr;
+    if (config->eventHandler) {
+        bridge = new RtmEventHandlerBridge(config->eventHandler);
+        rtmConfig.eventHandler = bridge;
+    } else {
+        rtmConfig.eventHandler = nullptr;
+    }
+
+    IRtmClient* client = createAgoraRtmClient(rtmConfig, *errorCode);
+    if (!client) {
+        return nullptr;
+    }
+
+    C_IRtmClientWrapper* wrapper = new C_IRtmClientWrapper();
+    wrapper->client = client;
+    wrapper->bridge = bridge;
+    
+    return (C_IRtmClient*)wrapper;
 }
 
 const char *agora_rtm_client_get_error_reason(int errorCode) {

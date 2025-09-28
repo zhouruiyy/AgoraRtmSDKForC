@@ -3,14 +3,13 @@
 #include "IAgoraRtmClient.h"
 using namespace agora::rtm;
 
-#include "C_RtmEventHandlerBridge.h"
+#include "C_IAgoraRtmClient.h"
 
 class RtmEventHandlerBridge : public IRtmEventHandler
 {
 public:
-    RtmEventHandlerBridge(C_RtmEventHandlerBridge_Callbacks cbs, void *userData)
-        : cbs_(cbs),
-          userData_(userData) {}
+    RtmEventHandlerBridge(struct C_IRtmEventHandler *eventHandler)
+        : eventHandler_(eventHandler) {}
 
     ~RtmEventHandlerBridge(){};
 
@@ -448,6 +447,5 @@ public:
     void onGetHistoryMessagesResult(const uint64_t requestId, const HistoryMessage *messageList, const size_t count, const uint64_t newStart, RTM_ERROR_CODE errorCode) override;
 
 private:
-    C_RtmEventHandlerBridge_Callbacks cbs_;
-    void *userData_;
+    struct C_IRtmEventHandler *eventHandler_;
 };

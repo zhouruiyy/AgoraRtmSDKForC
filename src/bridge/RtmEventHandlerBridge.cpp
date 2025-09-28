@@ -2,361 +2,361 @@
 
 void RtmEventHandlerBridge::onMessageEvent(const MessageEvent &event)
 {
-    if (cbs_.onMessageEvent != nullptr)
+    if (eventHandler_ && eventHandler_->onMessageEvent != nullptr)
     {
-        return cbs_.onMessageEvent(this, this->userData_, (const C_MessageEvent *)&event);
+        return eventHandler_->onMessageEvent(eventHandler_, (const C_MessageEvent *)&event);
     }
 }
 
 void RtmEventHandlerBridge::onPresenceEvent(const PresenceEvent &event)
 {
-    if (cbs_.onPresenceEvent != nullptr)
+    if (eventHandler_ && eventHandler_->onPresenceEvent != nullptr)
     {
-        return cbs_.onPresenceEvent(this, this->userData_, (const C_PresenceEvent *)&event);
+        return eventHandler_->onPresenceEvent(eventHandler_, (const C_PresenceEvent *)&event);
     }
 }
 
 void RtmEventHandlerBridge::onTopicEvent(const TopicEvent &event)
 {
-    if (cbs_.onTopicEvent != nullptr)
+    if (eventHandler_->onTopicEvent != nullptr)
     {
-        return cbs_.onTopicEvent(this, this->userData_, (const C_TopicEvent *)&event);
+        return eventHandler_->onTopicEvent(eventHandler_, (const C_TopicEvent *)&event);
     }
 }
 
 void RtmEventHandlerBridge::onLockEvent(const LockEvent &event)
 {
-    if (cbs_.onLockEvent != nullptr)
+    if (eventHandler_->onLockEvent != nullptr)
     {
-        return cbs_.onLockEvent(this, this->userData_, (const C_LockEvent *)&event);
+        return eventHandler_->onLockEvent(eventHandler_, (const C_LockEvent *)&event);
     }
 }
 
 void RtmEventHandlerBridge::onStorageEvent(const StorageEvent &event)
 {
-    if (cbs_.onStorageEvent != nullptr)
+    if (eventHandler_->onStorageEvent != nullptr)
     {
-        return cbs_.onStorageEvent(this, this->userData_, (const C_StorageEvent *)&event);
+        return eventHandler_->onStorageEvent(eventHandler_, (const C_StorageEvent *)&event);
     }
 }
 
 void RtmEventHandlerBridge::onJoinResult(const uint64_t requestId, const char *channelName, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onJoinResult != nullptr)
+    if (eventHandler_->onJoinResult != nullptr)
     {
-        return cbs_.onJoinResult(this, this->userData_, requestId, channelName, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onJoinResult(eventHandler_, requestId, channelName, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onLeaveResult(const uint64_t requestId, const char *channelName, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onLeaveResult != nullptr)
+    if (eventHandler_->onLeaveResult != nullptr)
     {
-        return cbs_.onLeaveResult(this, this->userData_, requestId, channelName, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onLeaveResult(eventHandler_, requestId, channelName, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onJoinTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onJoinTopicResult != nullptr)
+    if (eventHandler_->onJoinTopicResult != nullptr)
     {
-        return cbs_.onJoinTopicResult(this, this->userData_, requestId, channelName, userId, topic, meta, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onJoinTopicResult(eventHandler_, requestId, channelName, userId, topic, meta, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onLeaveTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onLeaveTopicResult != nullptr)
+    if (eventHandler_->onLeaveTopicResult != nullptr)
     {
-        return cbs_.onLeaveTopicResult(this, this->userData_, requestId, channelName, userId, topic, meta, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onLeaveTopicResult(eventHandler_, requestId, channelName, userId, topic, meta, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onSubscribeTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, UserList succeedUsers, UserList failedUsers, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onSubscribeTopicResult != nullptr)
+    if (eventHandler_->onSubscribeTopicResult != nullptr)
     {
-        return cbs_.onSubscribeTopicResult(this, this->userData_, requestId, channelName, userId, topic, *(C_UserList *)&succeedUsers, *((C_UserList *)&failedUsers), (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onSubscribeTopicResult(eventHandler_, requestId, channelName, userId, topic, *(C_UserList *)&succeedUsers, *((C_UserList *)&failedUsers), (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onConnectionStateChanged(const char *channelName, RTM_CONNECTION_STATE state, RTM_CONNECTION_CHANGE_REASON reason)
 {
-    if (cbs_.onConnectionStateChanged != nullptr)
+    if (eventHandler_->onConnectionStateChanged != nullptr)
     {
-        return cbs_.onConnectionStateChanged(this, this->userData_, channelName, (C_RTM_CONNECTION_STATE)state, (C_RTM_CONNECTION_CHANGE_REASON)reason);
+        return eventHandler_->onConnectionStateChanged(eventHandler_, channelName, (C_RTM_CONNECTION_STATE)state, (C_RTM_CONNECTION_CHANGE_REASON)reason);
     }
 }
 
 void RtmEventHandlerBridge::onTokenPrivilegeWillExpire(const char *channelName)
 {
-    if (cbs_.onTokenPrivilegeWillExpire != nullptr)
+    if (eventHandler_->onTokenPrivilegeWillExpire != nullptr)
     {
-        return cbs_.onTokenPrivilegeWillExpire(this, this->userData_, channelName);
+        return eventHandler_->onTokenPrivilegeWillExpire(eventHandler_, channelName);
     }
 }
 
 void RtmEventHandlerBridge::onSubscribeResult(const uint64_t requestId, const char *channelName, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onSubscribeResult != nullptr)
+    if (eventHandler_->onSubscribeResult != nullptr)
     {
-        return cbs_.onSubscribeResult(this, this->userData_, requestId, channelName, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onSubscribeResult(eventHandler_, requestId, channelName, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onPublishResult(const uint64_t requestId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onPublishResult != nullptr)
+    if (eventHandler_->onPublishResult != nullptr)
     {
-        return cbs_.onPublishResult(this, this->userData_, requestId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onPublishResult(eventHandler_, requestId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onLoginResult(const uint64_t requestId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onLoginResult != nullptr)
+    if (eventHandler_->onLoginResult != nullptr)
     {
-        return cbs_.onLoginResult(this, this->userData_, requestId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onLoginResult(eventHandler_, requestId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onSetChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onSetChannelMetadataResult != nullptr)
+    if (eventHandler_->onSetChannelMetadataResult != nullptr)
     {
-        return cbs_.onSetChannelMetadataResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onSetChannelMetadataResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onUpdateChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onUpdateChannelMetadataResult != nullptr)
+    if (eventHandler_->onUpdateChannelMetadataResult != nullptr)
     {
-        return cbs_.onUpdateChannelMetadataResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onUpdateChannelMetadataResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onRemoveChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onRemoveChannelMetadataResult != nullptr)
+    if (eventHandler_->onRemoveChannelMetadataResult != nullptr)
     {
-        return cbs_.onRemoveChannelMetadataResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onRemoveChannelMetadataResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const Metadata &data, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetChannelMetadataResult != nullptr)
+    if (eventHandler_->onGetChannelMetadataResult != nullptr)
     {
-        return cbs_.onGetChannelMetadataResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (const C_Metadata *)&data, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetChannelMetadataResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (const C_Metadata *)&data, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onSetUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onSetUserMetadataResult != nullptr)
+    if (eventHandler_->onSetUserMetadataResult != nullptr)
     {
-        return cbs_.onSetUserMetadataResult(this, this->userData_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onSetUserMetadataResult(eventHandler_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onUpdateUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onUpdateUserMetadataResult != nullptr)
+    if (eventHandler_->onUpdateUserMetadataResult != nullptr)
     {
-        return cbs_.onUpdateUserMetadataResult(this, this->userData_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onUpdateUserMetadataResult(eventHandler_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onRemoveUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onRemoveUserMetadataResult != nullptr)
+    if (eventHandler_->onRemoveUserMetadataResult != nullptr)
     {
-        return cbs_.onRemoveUserMetadataResult(this, this->userData_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onRemoveUserMetadataResult(eventHandler_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetUserMetadataResult(const uint64_t requestId, const char *userId, const Metadata &data, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetUserMetadataResult != nullptr)
+    if (eventHandler_->onGetUserMetadataResult != nullptr)
     {
-        return cbs_.onGetUserMetadataResult(this, this->userData_, requestId, userId, (const C_Metadata *)&data, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetUserMetadataResult(eventHandler_, requestId, userId, (const C_Metadata *)&data, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onSubscribeUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onSubscribeUserMetadataResult != nullptr)
+    if (eventHandler_->onSubscribeUserMetadataResult != nullptr)
     {
-        return cbs_.onSubscribeUserMetadataResult(this, this->userData_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onSubscribeUserMetadataResult(eventHandler_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onSetLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onSetLockResult != nullptr)
+    if (eventHandler_->onSetLockResult != nullptr)
     {
-        return cbs_.onSetLockResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onSetLockResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onRemoveLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onRemoveLockResult != nullptr)
+    if (eventHandler_->onRemoveLockResult != nullptr)
     {
-        return cbs_.onRemoveLockResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onRemoveLockResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onReleaseLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onReleaseLockResult != nullptr)
+    if (eventHandler_->onReleaseLockResult != nullptr)
     {
-        return cbs_.onReleaseLockResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onReleaseLockResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onAcquireLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode, const char *errorDetails)
 {
-    if (cbs_.onAcquireLockResult != nullptr)
+    if (eventHandler_->onAcquireLockResult != nullptr)
     {
-        return cbs_.onAcquireLockResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode, errorDetails);
+        return eventHandler_->onAcquireLockResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode, errorDetails);
     }
 }
 
 void RtmEventHandlerBridge::onRevokeLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onRevokeLockResult != nullptr)
+    if (eventHandler_->onRevokeLockResult != nullptr)
     {
-        return cbs_.onRevokeLockResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onRevokeLockResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, lockName, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetLocksResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const LockDetail *lockDetailList, const size_t count, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetLocksResult != nullptr)
+    if (eventHandler_->onGetLocksResult != nullptr)
     {
-        return cbs_.onGetLocksResult(this, this->userData_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (const C_LockDetail *)lockDetailList, count, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetLocksResult(eventHandler_, requestId, channelName, (C_RTM_CHANNEL_TYPE)channelType, (const C_LockDetail *)lockDetailList, count, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onWhoNowResult(const uint64_t requestId, const UserState *userStateList, const size_t count, const char *nextPage, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onWhoNowResult != nullptr)
+    if (eventHandler_->onWhoNowResult != nullptr)
     {
-        return cbs_.onWhoNowResult(this, this->userData_, requestId, (const C_UserState *)userStateList, count, nextPage, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onWhoNowResult(eventHandler_, requestId, (const C_UserState *)userStateList, count, nextPage, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetOnlineUsersResult(const uint64_t requestId, const UserState *userStateList, const size_t count, const char *nextPage, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetOnlineUsersResult != nullptr)
+    if (eventHandler_->onGetOnlineUsersResult != nullptr)
     {
-        return cbs_.onGetOnlineUsersResult(this, this->userData_, requestId, (const C_UserState *)userStateList, count, nextPage, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetOnlineUsersResult(eventHandler_, requestId, (const C_UserState *)userStateList, count, nextPage, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onWhereNowResult(const uint64_t requestId, const ChannelInfo *channels, const size_t count, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onWhereNowResult != nullptr)
+    if (eventHandler_->onWhereNowResult != nullptr)
     {
-        return cbs_.onWhereNowResult(this, this->userData_, requestId, (const C_ChannelInfo *)channels, count, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onWhereNowResult(eventHandler_, requestId, (const C_ChannelInfo *)channels, count, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetUserChannelsResult(const uint64_t requestId, const ChannelInfo *channels, const size_t count, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetUserChannelsResult != nullptr)
+    if (eventHandler_->onGetUserChannelsResult != nullptr)
     {
-        return cbs_.onGetUserChannelsResult(this, this->userData_, requestId, (const C_ChannelInfo *)channels, count, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetUserChannelsResult(eventHandler_, requestId, (const C_ChannelInfo *)channels, count, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onPresenceSetStateResult(const uint64_t requestId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onPresenceSetStateResult != nullptr)
+    if (eventHandler_->onPresenceSetStateResult != nullptr)
     {
-        return cbs_.onPresenceSetStateResult(this, this->userData_, requestId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onPresenceSetStateResult(eventHandler_, requestId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onPresenceRemoveStateResult(const uint64_t requestId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onPresenceRemoveStateResult != nullptr)
+    if (eventHandler_->onPresenceRemoveStateResult != nullptr)
     {
-        return cbs_.onPresenceRemoveStateResult(this, this->userData_, requestId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onPresenceRemoveStateResult(eventHandler_, requestId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onPresenceGetStateResult(const uint64_t requestId, const UserState &state, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onPresenceGetStateResult != nullptr)
+    if (eventHandler_->onPresenceGetStateResult != nullptr)
     {
-        return cbs_.onPresenceGetStateResult(this, this->userData_, requestId, (const C_UserState *)&state, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onPresenceGetStateResult(eventHandler_, requestId, (const C_UserState *)&state, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onLinkStateEvent(const LinkStateEvent &event)
 {
-    if (cbs_.onLinkStateEvent != nullptr)
+    if (eventHandler_->onLinkStateEvent != nullptr)
     {
-        return cbs_.onLinkStateEvent(this, this->userData_, (const C_LinkStateEvent *)&event);
+        return eventHandler_->onLinkStateEvent(eventHandler_, (const C_LinkStateEvent *)&event);
     }
 }
 
 void RtmEventHandlerBridge::onLogoutResult(const uint64_t requestId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onLogoutResult != nullptr)
+    if (eventHandler_->onLogoutResult != nullptr)
     {
-        return cbs_.onLogoutResult(this, this->userData_, requestId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onLogoutResult(eventHandler_, requestId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onRenewTokenResult(const uint64_t requestId, RTM_SERVICE_TYPE serverType, const char *channelName, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onRenewTokenResult != nullptr)
+    if (eventHandler_->onRenewTokenResult != nullptr)
     {
-        return cbs_.onRenewTokenResult(this, this->userData_, requestId, (C_RTM_SERVICE_TYPE)serverType, channelName, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onRenewTokenResult(eventHandler_, requestId, (C_RTM_SERVICE_TYPE)serverType, channelName, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onPublishTopicMessageResult(const uint64_t requestId, const char *channelName, const char *topic, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onPublishTopicMessageResult != nullptr)
+    if (eventHandler_->onPublishTopicMessageResult != nullptr)
     {
-        return cbs_.onPublishTopicMessageResult(this, this->userData_, requestId, channelName, topic, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onPublishTopicMessageResult(eventHandler_, requestId, channelName, topic, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onUnsubscribeTopicResult(const uint64_t requestId, const char *channelName, const char *topic, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onUnsubscribeTopicResult != nullptr)
+    if (eventHandler_->onUnsubscribeTopicResult != nullptr)
     {
-        return cbs_.onUnsubscribeTopicResult(this, this->userData_, requestId, channelName, topic, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onUnsubscribeTopicResult(eventHandler_, requestId, channelName, topic, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetSubscribedUserListResult(const uint64_t requestId, const char *channelName, const char *topic, UserList users, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetSubscribedUserListResult != nullptr)
+    if (eventHandler_->onGetSubscribedUserListResult != nullptr)
     {
-        return cbs_.onGetSubscribedUserListResult(this, this->userData_, requestId, channelName, topic, *(C_UserList*)&users, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetSubscribedUserListResult(eventHandler_, requestId, channelName, topic, *(C_UserList*)&users, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onGetHistoryMessagesResult(const uint64_t requestId, const HistoryMessage *messageList, const size_t count, const uint64_t newStart, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onGetHistoryMessagesResult != nullptr)
+    if (eventHandler_->onGetHistoryMessagesResult != nullptr)
     {
-        return cbs_.onGetHistoryMessagesResult(this, this->userData_, requestId, (const C_HistoryMessage *)messageList, count, newStart, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onGetHistoryMessagesResult(eventHandler_, requestId, (const C_HistoryMessage *)messageList, count, newStart, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 
 void RtmEventHandlerBridge::onUnsubscribeUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode)
 {
-    if (cbs_.onUnsubscribeUserMetadataResult != nullptr)
+    if (eventHandler_->onUnsubscribeUserMetadataResult != nullptr)
     {
-        return cbs_.onUnsubscribeUserMetadataResult(this, this->userData_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
+        return eventHandler_->onUnsubscribeUserMetadataResult(eventHandler_, requestId, userId, (C_RTM_ERROR_CODE)errorCode);
     }
 }
 

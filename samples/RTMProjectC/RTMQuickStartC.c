@@ -8,13 +8,13 @@
 // 包含API头文件
 #include "C_AgoraRtmBase.h"
 #include "C_IAgoraRtmClient.h"
-#include "bridge/C_RtmEventHandlerBridge.h"
+// #include "bridge/C_RtmEventHandlerBridge.h"
 
 // Pass in your App ID here
 const char *APP_ID = "15e6752675d244bfb048bf17b86d8f6a";
 // 将TOKEN声明为非常量，以便后续可以修改
 char TOKEN[1024] = "";
-const char *USER_ID = "test_user";
+const char *USER_ID = "testuser123";
 
 // Terminal color codes for UBUNTU/LINUX
 #define RESET "\033[0m"
@@ -53,43 +53,40 @@ void C_DemoRtmEventHandler_cbPrint(const char *fmt, ...)
     va_end(args);
 }
 
-void C_DemoRtmEventHandler_onLoginResult(C_RtmEventHandlerBridge *this_, void *userData, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
+void C_DemoRtmEventHandler_onLoginResult(struct C_IRtmEventHandler *handler, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
 {
     C_DemoRtmEventHandler_cbPrint("onLoginResult callback: requestId=%llu, errorCode=%d\n", requestId, errorCode);
 }
 
-void C_DemoRtmEventHandler_onConnectionStateChanged(C_RtmEventHandlerBridge *this_, void *userData, const char *channelName, enum C_RTM_CONNECTION_STATE state, enum C_RTM_CONNECTION_CHANGE_REASON reason)
+void C_DemoRtmEventHandler_onConnectionStateChanged(struct C_IRtmEventHandler *handler, const char *channelName, enum C_RTM_CONNECTION_STATE state, enum C_RTM_CONNECTION_CHANGE_REASON reason)
 {
     C_DemoRtmEventHandler_cbPrint("onConnectionStateChanged callback: channel=%s, state=%d, reason=%d\n", channelName ? channelName : "None", state, reason);
 }
 
-void C_DemoRtmEventHandler_onPublishResult(C_RtmEventHandlerBridge *this_, void *userData, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
+void C_DemoRtmEventHandler_onPublishResult(struct C_IRtmEventHandler *handler, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
 {
     C_DemoRtmEventHandler_cbPrint("onPublishResult callback: requestId=%llu, errorCode=%d\n", requestId, errorCode);
 }
 
-void C_DemoRtmEventHandler_onMessageEvent(C_RtmEventHandlerBridge *this_, void *userData, const struct C_MessageEvent *event)
+void C_DemoRtmEventHandler_onMessageEvent(struct C_IRtmEventHandler *handler, const struct C_MessageEvent *event)
 {
     C_DemoRtmEventHandler_cbPrint("onMessageEvent callback: channel=%s, message=%.*s, from=%s\n", event->channelName, (int)event->messageLength, event->message, event->publisher);
 }
 
-void C_DemoRtmEventHandler_onSubscribeResult(C_RtmEventHandlerBridge *this_, void *userData, const uint64_t requestId, const char *channelName, enum C_RTM_ERROR_CODE errorCode)
+void C_DemoRtmEventHandler_onSubscribeResult(struct C_IRtmEventHandler *handler, const uint64_t requestId, const char *channelName, enum C_RTM_ERROR_CODE errorCode)
 {
     C_DemoRtmEventHandler_cbPrint("onSubscribeResult callback: requestId=%llu, channel=%s, errorCode=%d\n", requestId, channelName, errorCode);
 }
 
-// Add the event listener
-C_RtmEventHandlerBridge_Callbacks C_DemoRtmEventHandler = {
-    .onLoginResult = C_DemoRtmEventHandler_onLoginResult,
-    .onConnectionStateChanged = C_DemoRtmEventHandler_onConnectionStateChanged,
-    .onPublishResult = C_DemoRtmEventHandler_onPublishResult,
-    .onMessageEvent = C_DemoRtmEventHandler_onMessageEvent,
-    .onSubscribeResult = C_DemoRtmEventHandler_onSubscribeResult,
-};
+void C_DemoRtmEventHandler_onLogoutResult(struct C_IRtmEventHandler *handler, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode)
+{
+    C_DemoRtmEventHandler_cbPrint("onLogoutResult callback: requestId=%llu, errorCode=%d\n", requestId, errorCode);
+}
+
 
 typedef struct C_DemoMessaging
 {
-    C_RtmEventHandlerBridge *eventHandler_;
+    struct C_IRtmEventHandler *eventHandler_;
     C_IRtmClient *rtmClient_;
 } C_DemoMessaging;
 
@@ -114,18 +111,25 @@ C_DemoMessaging *C_DemoMessaging_New(const char *userId)
     this_->rtmClient_ = NULL;
     
     // 创建事件处理程序桥接器
-    this_->eventHandler_ = C_RtmEventHandlerBridge_New(C_DemoRtmEventHandler, NULL);
+    this_->eventHandler_ = C_IRtmEventHandler_New(NULL);
     if (this_->eventHandler_ == NULL) {
         printf(RED "Failed to create event handler bridge\n" RESET);
         free(this_);
         return NULL;
     }
     
+    this_->eventHandler_->onLoginResult = C_DemoRtmEventHandler_onLoginResult;
+    this_->eventHandler_->onLogoutResult = C_DemoRtmEventHandler_onLogoutResult;
+    this_->eventHandler_->onConnectionStateChanged = C_DemoRtmEventHandler_onConnectionStateChanged;
+    this_->eventHandler_->onMessageEvent = C_DemoRtmEventHandler_onMessageEvent;
+    this_->eventHandler_->onPublishResult = C_DemoRtmEventHandler_onPublishResult;
+    this_->eventHandler_->onSubscribeResult = C_DemoRtmEventHandler_onSubscribeResult;
+    
     // 创建配置
     struct C_RtmConfig *config = C_RtmConfig_New();
     if (config == NULL) {
         printf(RED "Failed to create RTM config\n" RESET);
-        C_RtmEventHandlerBridge_Delete(this_->eventHandler_);
+        C_IRtmEventHandler_Delete(this_->eventHandler_);
         free(this_);
         return NULL;
     }
@@ -133,7 +137,11 @@ C_DemoMessaging *C_DemoMessaging_New(const char *userId)
     // 设置配置
     config->appId = APP_ID;
     config->userId = userId;
+    config->areaCode = RTM_AREA_CODE_CN;
+    config->useStringUserId = true;
     config->eventHandler = this_->eventHandler_;
+    
+    printf("创建RTM客户端 - AppID: %s, UserID: %s\n", APP_ID, userId);
     
     // 创建RTM客户端
     int errorCode = 0;
@@ -141,7 +149,7 @@ C_DemoMessaging *C_DemoMessaging_New(const char *userId)
     if (this_->rtmClient_ == NULL || errorCode != 0) {
         printf(RED "Error creating RTM client: %d\n" RESET, errorCode);
         C_RtmConfig_Delete(config);
-        C_RtmEventHandlerBridge_Delete(this_->eventHandler_);
+        C_IRtmEventHandler_Delete(this_->eventHandler_);
         free(this_);
         return NULL;
     }
@@ -162,7 +170,7 @@ void C_DemoMessaging_Delete(C_DemoMessaging *this_)
     }
     
     if (this_->eventHandler_ != NULL) {
-        C_RtmEventHandlerBridge_Delete(this_->eventHandler_);
+        C_IRtmEventHandler_Delete(this_->eventHandler_);
         this_->eventHandler_ = NULL;
     }
     
@@ -419,16 +427,33 @@ int main(int argc, const char *argv[])
 
     printf(YELLOW "使用默认用户ID '%s'? (yes/no): " RESET, USER_ID);
     char input[256];
-    scanf("%3s", input);
-    getchar(); // 消耗换行符
-
-    if (strcmp(input, "no") == 0) {
-        printf("输入用户ID: ");
-        fgets(userID, sizeof(userID), stdin);
-        userID[strcspn(userID, "\n")] = 0; // 移除换行符
+    if (fgets(input, sizeof(input), stdin) != NULL) {
+        input[strcspn(input, "\n")] = 0; // 移除换行符
+        
+        if (strcmp(input, "no") == 0) {
+            printf("输入用户ID: ");
+            if (fgets(userID, sizeof(userID), stdin) != NULL) {
+                userID[strcspn(userID, "\n")] = 0; // 移除换行符
+            }
+        }
+    }
+    
+    // 验证用户ID
+    if (strlen(userID) == 0) {
+        printf(RED "用户ID不能为空\n" RESET);
+        return 1;
+    }
+    if (strlen(userID) > 64) {
+        printf(RED "用户ID长度不能超过64个字符\n" RESET);
+        return 1;
+    }
+    if (userID[0] == ' ') {
+        printf(RED "用户ID不能以空格开头\n" RESET);
+        return 1;
     }
     
     // 使用用户输入的ID创建客户端
+    printf("最终使用的用户ID: '%s' (长度: %zu)\n", userID, strlen(userID));
     C_DemoMessaging *messaging = C_DemoMessaging_New(userID);
     if (messaging == NULL) {
         printf(RED "Failed to create messaging client\n" RESET);
