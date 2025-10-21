@@ -56,6 +56,7 @@ extern "C"
     void (*onConnectionStateChanged)(struct C_IRtmEventHandler *handler, const char *channelName, enum C_RTM_CONNECTION_STATE state, enum C_RTM_CONNECTION_CHANGE_REASON reason);
     void (*onTokenPrivilegeWillExpire)(struct C_IRtmEventHandler *handler, const char *channelName);
     void (*onSubscribeResult)(struct C_IRtmEventHandler *handler, const uint64_t requestId, const char *channelName, enum C_RTM_ERROR_CODE errorCode);
+    void (*onUnsubscribeResult)(struct C_IRtmEventHandler *handler, const uint64_t requestId, const char *channelName, enum C_RTM_ERROR_CODE errorCode);
     void (*onPublishResult)(struct C_IRtmEventHandler *handler, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode);
     void (*onLoginResult)(struct C_IRtmEventHandler *handler, const uint64_t requestId, enum C_RTM_ERROR_CODE errorCode);
     void (*onSetChannelMetadataResult)(struct C_IRtmEventHandler *handler, const uint64_t requestId, const char *channelName, enum C_RTM_CHANNEL_TYPE channelType, enum C_RTM_ERROR_CODE errorCode);

@@ -104,6 +104,14 @@ void RtmEventHandlerBridge::onSubscribeResult(const uint64_t requestId, const ch
     }
 }
 
+void RtmEventHandlerBridge::onUnsubscribeResult(const uint64_t requestId, const char *channelName, RTM_ERROR_CODE errorCode)
+{
+    if (eventHandler_->onUnsubscribeResult != nullptr)
+    {
+        return eventHandler_->onUnsubscribeResult(eventHandler_, requestId, channelName, (C_RTM_ERROR_CODE)errorCode);
+    }
+}
+
 void RtmEventHandlerBridge::onPublishResult(const uint64_t requestId, RTM_ERROR_CODE errorCode)
 {
     if (eventHandler_->onPublishResult != nullptr)

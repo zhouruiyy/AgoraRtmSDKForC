@@ -171,6 +171,15 @@ public:
     void onSubscribeResult(const uint64_t requestId, const char *channelName, RTM_ERROR_CODE errorCode) override;
 
     /**
+     * Occurs when unsubscribe a channel
+     *
+     * @param requestId The related request id when user unsubscribe.
+     * @param channelName The name of the channel.
+     * @param errorCode The error code.
+     */
+    void onUnsubscribeResult(const uint64_t requestId, const char *channelName, RTM_ERROR_CODE errorCode) override;
+
+    /**
      * Occurs when user publish message.
      *
      * @param requestId The related request id when user publish message
