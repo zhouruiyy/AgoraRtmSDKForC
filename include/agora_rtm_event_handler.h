@@ -1,17 +1,22 @@
+//
+//  Agora RTM C SDK
+//
+//  Created by ZhouRui in 2025.11.11
+//  Copyright (c) 2025 Agora.io. All rights reserved.
+//
 #pragma once
 
 #include "IAgoraRtmClient.h"
-using namespace agora::rtm;
 
-#include "C_IAgoraRtmClient.h"
+typedef struct _rtm_event_handler rtm_event_handler;
 
-class RtmEventHandlerBridge : public IRtmEventHandler
+class CRtmEventHandler : public agora::rtm::IRtmEventHandler
 {
 public:
-    RtmEventHandlerBridge(struct C_IRtmEventHandler *eventHandler)
+    CRtmEventHandler(rtm_event_handler *eventHandler)
         : eventHandler_(eventHandler) {}
 
-    ~RtmEventHandlerBridge(){};
+    ~CRtmEventHandler(){};
 
     /**
      * Occurs when link state change
@@ -64,7 +69,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onJoinResult(const uint64_t requestId, const char *channelName, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onJoinResult(const uint64_t requestId, const char *channelName, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user leave a stream channel.
@@ -74,7 +79,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onLeaveResult(const uint64_t requestId, const char *channelName, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onLeaveResult(const uint64_t requestId, const char *channelName, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user publish topic message.
@@ -84,7 +89,7 @@ public:
      * @param topic The name of the topic.
      * @param errorCode The error code.
      */
-    void onPublishTopicMessageResult(const uint64_t requestId, const char *channelName, const char *topic, RTM_ERROR_CODE errorCode) override;
+    void onPublishTopicMessageResult(const uint64_t requestId, const char *channelName, const char *topic, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user join topic.
@@ -96,7 +101,7 @@ public:
      * @param meta The meta of the topic.
      * @param errorCode The error code.
      */
-    void onJoinTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, RTM_ERROR_CODE errorCode) override;
+    void onJoinTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user leave topic.
@@ -108,7 +113,7 @@ public:
      * @param meta The meta of the topic.
      * @param errorCode The error code.
      */
-    void onLeaveTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, RTM_ERROR_CODE errorCode) override;
+    void onLeaveTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, const char *meta, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user subscribe topic.
@@ -121,7 +126,7 @@ public:
      * @param failedUser The failed to subscribe users.
      * @param errorCode The error code.
      */
-    void onSubscribeTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, UserList succeedUsers, UserList failedUsers, RTM_ERROR_CODE errorCode) override;
+    void onSubscribeTopicResult(const uint64_t requestId, const char *channelName, const char *userId, const char *topic, agora::rtm::UserList succeedUsers, agora::rtm::UserList failedUsers, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user call unsubscribe topic.
@@ -131,7 +136,7 @@ public:
      * @param topic The name of the topic.
      * @param errorCode The error code.
      */
-    void onUnsubscribeTopicResult(const uint64_t requestId, const char *channelName, const char *topic, RTM_ERROR_CODE errorCode) override;
+    void onUnsubscribeTopicResult(const uint64_t requestId, const char *channelName, const char *topic, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user call get subscribe user list.
@@ -142,7 +147,7 @@ public:
      * @param users The subscribed user list.
      * @param errorCode The error code.
      */
-    void onGetSubscribedUserListResult(const uint64_t requestId, const char *channelName, const char *topic, UserList users, RTM_ERROR_CODE errorCode) override;
+    void onGetSubscribedUserListResult(const uint64_t requestId, const char *channelName, const char *topic, agora::rtm::UserList users, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * @deprecated This callback is deprecated. Use LinkStateEvent instead.
@@ -152,7 +157,7 @@ public:
      * @param state The new connection state.
      * @param reason The reason for the connection state change.
      */
-    void onConnectionStateChanged(const char *channelName, RTM_CONNECTION_STATE state, RTM_CONNECTION_CHANGE_REASON reason) override;
+    void onConnectionStateChanged(const char *channelName, agora::rtm::RTM_CONNECTION_STATE state, agora::rtm::RTM_CONNECTION_CHANGE_REASON reason) override;
 
     /**
      * Occurs when token will expire in 30 seconds.
@@ -168,7 +173,7 @@ public:
      * @param channelName The name of the channel.
      * @param errorCode The error code.
      */
-    void onSubscribeResult(const uint64_t requestId, const char *channelName, RTM_ERROR_CODE errorCode) override;
+    void onSubscribeResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when unsubscribe a channel
@@ -177,7 +182,7 @@ public:
      * @param channelName The name of the channel.
      * @param errorCode The error code.
      */
-    void onUnsubscribeResult(const uint64_t requestId, const char *channelName, RTM_ERROR_CODE errorCode) override;
+    void onUnsubscribeResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user publish message.
@@ -185,7 +190,7 @@ public:
      * @param requestId The related request id when user publish message
      * @param errorCode The error code.
      */
-    void onPublishResult(const uint64_t requestId, RTM_ERROR_CODE errorCode) override;
+    void onPublishResult(const uint64_t requestId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user login.
@@ -193,7 +198,7 @@ public:
      * @param requestId The related request id when user perform this operation
      * @param errorCode The error code.
      */
-    void onLoginResult(const uint64_t requestId, RTM_ERROR_CODE errorCode) override;
+    void onLoginResult(const uint64_t requestId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user logout.
@@ -201,7 +206,7 @@ public:
      * @param requestId The related request id when user perform this operation.
      * @param errorCode The error code.
      */
-    void onLogoutResult(const uint64_t requestId, RTM_ERROR_CODE errorCode) override;
+    void onLogoutResult(const uint64_t requestId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user renew token.
@@ -211,7 +216,7 @@ public:
      * @param channelName The name of the channel.
      * @param errorCode The error code.
      */
-    void onRenewTokenResult(const uint64_t requestId, RTM_SERVICE_TYPE serverType, const char *channelName, RTM_ERROR_CODE errorCode) override;
+    void onRenewTokenResult(const uint64_t requestId, agora::rtm::RTM_SERVICE_TYPE serverType, const char *channelName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user setting the channel metadata
@@ -221,7 +226,7 @@ public:
      * @param channelType The type of the channel.
      * @param errorCode The error code.
      */
-    void onSetChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, RTM_ERROR_CODE errorCode) override;
+    void onSetChannelMetadataResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user updating the channel metadata
@@ -231,7 +236,7 @@ public:
      * @param channelType The type of the channel.
      * @param errorCode The error code.
      */
-    void onUpdateChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, RTM_ERROR_CODE errorCode) override;
+    void onUpdateChannelMetadataResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user removing the channel metadata
@@ -241,7 +246,7 @@ public:
      * @param channelType The type of the channel.
      * @param errorCode The error code.
      */
-    void onRemoveChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, RTM_ERROR_CODE errorCode) override;
+    void onRemoveChannelMetadataResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user try to get the channel metadata
@@ -252,7 +257,7 @@ public:
      * @param data The result metadata of getting operation.
      * @param errorCode The error code.
      */
-    void onGetChannelMetadataResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const Metadata &data, RTM_ERROR_CODE errorCode) override;
+    void onGetChannelMetadataResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const agora::rtm::Metadata &data, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user setting the user metadata
@@ -261,7 +266,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onSetUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onSetUserMetadataResult(const uint64_t requestId, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user updating the user metadata
@@ -270,7 +275,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onUpdateUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onUpdateUserMetadataResult(const uint64_t requestId, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user removing the user metadata
@@ -279,7 +284,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onRemoveUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onRemoveUserMetadataResult(const uint64_t requestId, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user try to get the user metadata
@@ -289,7 +294,7 @@ public:
      * @param data The result metadata of getting operation.
      * @param errorCode The error code.
      */
-    void onGetUserMetadataResult(const uint64_t requestId, const char *userId, const Metadata &data, RTM_ERROR_CODE errorCode) override;
+    void onGetUserMetadataResult(const uint64_t requestId, const char *userId, const agora::rtm::Metadata &data, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user subscribe a user metadata
@@ -298,7 +303,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onSubscribeUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onSubscribeUserMetadataResult(const uint64_t requestId, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user unsubscribe a user metadata
@@ -307,7 +312,7 @@ public:
      * @param userId The id of the user.
      * @param errorCode The error code.
      */
-    void onUnsubscribeUserMetadataResult(const uint64_t requestId, const char *userId, RTM_ERROR_CODE errorCode) override;
+    void onUnsubscribeUserMetadataResult(const uint64_t requestId, const char *userId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user set a lock
@@ -318,7 +323,7 @@ public:
      * @param lockName The name of the lock.
      * @param errorCode The error code.
      */
-    void onSetLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode) override;
+    void onSetLockResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const char *lockName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user delete a lock
@@ -329,7 +334,7 @@ public:
      * @param lockName The name of the lock.
      * @param errorCode The error code.
      */
-    void onRemoveLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode) override;
+    void onRemoveLockResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const char *lockName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user release a lock
@@ -340,7 +345,7 @@ public:
      * @param lockName The name of the lock.
      * @param errorCode The error code.
      */
-    void onReleaseLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode) override;
+    void onReleaseLockResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const char *lockName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user acquire a lock
@@ -352,7 +357,7 @@ public:
      * @param errorCode The error code.
      * @param errorDetails The details of error.
      */
-    void onAcquireLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode, const char *errorDetails) override;
+    void onAcquireLockResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const char *lockName, agora::rtm::RTM_ERROR_CODE errorCode, const char *errorDetails) override;
 
     /**
      * Occurs when user revoke a lock
@@ -363,7 +368,7 @@ public:
      * @param lockName The name of the lock.
      * @param errorCode The error code.
      */
-    void onRevokeLockResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const char *lockName, RTM_ERROR_CODE errorCode) override;
+    void onRevokeLockResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const char *lockName, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when user try to get locks from the channel
@@ -375,7 +380,7 @@ public:
      * @param count The count of the locks.
      * @param errorCode The error code.
      */
-    void onGetLocksResult(const uint64_t requestId, const char *channelName, RTM_CHANNEL_TYPE channelType, const LockDetail *lockDetailList, const size_t count, RTM_ERROR_CODE errorCode) override;
+    void onGetLocksResult(const uint64_t requestId, const char *channelName, agora::rtm::RTM_CHANNEL_TYPE channelType, const agora::rtm::LockDetail *lockDetailList, const size_t count, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when query who joined this channel
@@ -386,7 +391,7 @@ public:
      * @param nextPage The next page.
      * @param errorCode The error code.
      */
-    void onWhoNowResult(const uint64_t requestId, const UserState *userStateList, const size_t count, const char *nextPage, RTM_ERROR_CODE errorCode) override;
+    void onWhoNowResult(const uint64_t requestId, const agora::rtm::UserState *userStateList, const size_t count, const char *nextPage, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when query who joined this channel
@@ -397,7 +402,7 @@ public:
      * @param nextPage The next page.
      * @param errorCode The error code.
      */
-    void onGetOnlineUsersResult(const uint64_t requestId, const UserState *userStateList, const size_t count, const char *nextPage, RTM_ERROR_CODE errorCode) override;
+    void onGetOnlineUsersResult(const uint64_t requestId, const agora::rtm::UserState *userStateList, const size_t count, const char *nextPage, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when query which channels the user joined
@@ -407,7 +412,7 @@ public:
      * @param count The channel count.
      * @param errorCode The error code.
      */
-    void onWhereNowResult(const uint64_t requestId, const ChannelInfo *channels, const size_t count, RTM_ERROR_CODE errorCode) override;
+    void onWhereNowResult(const uint64_t requestId, const agora::rtm::ChannelInfo *channels, const size_t count, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when query which channels the user joined
@@ -417,7 +422,7 @@ public:
      * @param count The channel count.
      * @param errorCode The error code.
      */
-    void onGetUserChannelsResult(const uint64_t requestId, const ChannelInfo *channels, const size_t count, RTM_ERROR_CODE errorCode) override;
+    void onGetUserChannelsResult(const uint64_t requestId, const agora::rtm::ChannelInfo *channels, const size_t count, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when set user presence
@@ -425,7 +430,7 @@ public:
      * @param requestId The related request id when user perform this operation
      * @param errorCode The error code.
      */
-    void onPresenceSetStateResult(const uint64_t requestId, RTM_ERROR_CODE errorCode) override;
+    void onPresenceSetStateResult(const uint64_t requestId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when delete user presence
@@ -433,7 +438,7 @@ public:
      * @param requestId The related request id when user perform this operation
      * @param errorCode The error code.
      */
-    void onPresenceRemoveStateResult(const uint64_t requestId, RTM_ERROR_CODE errorCode) override;
+    void onPresenceRemoveStateResult(const uint64_t requestId, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when get user presence
@@ -442,7 +447,7 @@ public:
      * @param states The user states
      * @param errorCode The error code.
      */
-    void onPresenceGetStateResult(const uint64_t requestId, const UserState &state, RTM_ERROR_CODE errorCode) override;
+    void onPresenceGetStateResult(const uint64_t requestId, const agora::rtm::UserState &state, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
     /**
      * Occurs when get history messages
@@ -453,8 +458,8 @@ public:
      * @param newStart The timestamp of next history message.
      * @param errorCode The error code.
      */
-    void onGetHistoryMessagesResult(const uint64_t requestId, const HistoryMessage *messageList, const size_t count, const uint64_t newStart, RTM_ERROR_CODE errorCode) override;
+    void onGetHistoryMessagesResult(const uint64_t requestId, const agora::rtm::HistoryMessage *messageList, const size_t count, const uint64_t newStart, agora::rtm::RTM_ERROR_CODE errorCode) override;
 
 private:
-    struct C_IRtmEventHandler *eventHandler_;
+    rtm_event_handler *eventHandler_;
 };

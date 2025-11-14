@@ -1,25 +1,26 @@
-#ifndef C_AGORA_RTM_BASE_H
-#define C_AGORA_RTM_BASE_H
+//
+//  Agora RTM C SDK
+//
+//  Created by ZhouRui in 2025.11.11
+//  Copyright (c) 2025 Agora.io. All rights reserved.
+//
+#pragma once
 
+#include "agora_api.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif // __cplusplus
 
-#pragma region agora
-
-#pragma region agora::rtm
-
-#define C_DEFAULT_LOG_SIZE_IN_KB 1024
+#define DEFAULT_LOG_SIZE_IN_KB 1024
 
 /**
  * Rtm link state.
  */
-enum C_RTM_LINK_STATE {
+typedef enum _RTM_LINK_STATE {
   /**
    * The initial state.
    */
@@ -44,12 +45,12 @@ enum C_RTM_LINK_STATE {
    * The SDK is failed to connect to the server.
    */
   RTM_LINK_STATE_FAILED = 5,
-};
+} RTM_LINK_STATE;
 
 /**
  * Rtm link operation.
  */
-enum C_RTM_LINK_OPERATION {
+typedef enum _RTM_LINK_OPERATION {
   /**
    * Login.
    */
@@ -90,12 +91,12 @@ enum C_RTM_LINK_OPERATION {
    * Network change
    */
   RTM_LINK_OPERATION_NETWORK_CHANGE = 9,
-};
+} RTM_LINK_OPERATION;
 
 /**
  * Rtm link state change reason.
  */
-enum C_RTM_LINK_STATE_CHANGE_REASON {
+typedef enum _RTM_LINK_STATE_CHANGE_REASON {
   /**
    * Unknown reason.
    */
@@ -248,12 +249,12 @@ enum C_RTM_LINK_STATE_CHANGE_REASON {
    * Login too frequent.
    */
   RTM_LINK_STATE_CHANGE_REASON_LOGIN_TOO_FREQUENT = 37,
-};
+} RTM_LINK_STATE_CHANGE_REASON;
 
 /**
  * Rtm protocol type for underlying connection.
  */
-enum C_RTM_PROTOCOL_TYPE {
+typedef enum _RTM_PROTOCOL_TYPE {
     /**
      * TCP and UDP (default).
      */
@@ -262,12 +263,12 @@ enum C_RTM_PROTOCOL_TYPE {
      * Use TCP only.
      */
     RTM_PROTOCOL_TYPE_TCP_ONLY = 1,
-};
+} RTM_PROTOCOL_TYPE;
 
 /**
  * Rtm service type.
  */
-enum C_RTM_SERVICE_TYPE {
+typedef enum _RTM_SERVICE_TYPE {
     /**
      * The type of rtm service not specified.
      */
@@ -280,12 +281,12 @@ enum C_RTM_SERVICE_TYPE {
      * The advanced functionality of rtm service.
      */
     RTM_SERVICE_TYPE_STREAM = 0x00000002,
-};
+} RTM_SERVICE_TYPE;
 
 /**
  * IP areas.
  */
-enum C_RTM_AREA_CODE
+typedef enum _RTM_AREA_CODE
 {
   /**
    * Mainland China.
@@ -315,12 +316,12 @@ enum C_RTM_AREA_CODE
    * (Default) Global.
    */
   RTM_AREA_CODE_GLOB = (0xFFFFFFFF)
-};
+} RTM_AREA_CODE;
 
 /**
  * The log level for rtm sdk.
  */
-enum C_RTM_LOG_LEVEL
+typedef enum _RTM_LOG_LEVEL
 {
   /**
    * 0x0000: No logging.
@@ -342,12 +343,12 @@ enum C_RTM_LOG_LEVEL
    * 0x0008: Critical errors that may lead to program termination.
    */
   RTM_LOG_LEVEL_FATAL = 0x0008,
-};
+} RTM_LOG_LEVEL;
 
 /**
  * The encryption mode.
  */
-enum C_RTM_ENCRYPTION_MODE
+typedef enum _RTM_ENCRYPTION_MODE
 {
   /**
    * Disable message encryption.
@@ -361,12 +362,12 @@ enum C_RTM_ENCRYPTION_MODE
    * 256-bit AES encryption, GCM mode.
    */
   RTM_ENCRYPTION_MODE_AES_256_GCM = 2,
-};
+} RTM_ENCRYPTION_MODE;
 
 /**
  * The error codes of rtm client.
  */
-enum C_RTM_ERROR_CODE
+typedef enum _RTM_ERROR_CODE
 {
   /**
    * 0: No error occurs.
@@ -762,12 +763,12 @@ enum C_RTM_ERROR_CODE
    * -14009: The lock service is not available.
    */
   RTM_ERROR_LOCK_NOT_AVAILABLE = -14009,
-};
+} RTM_ERROR_CODE;
 
 /**
  * Connection states between rtm sdk and agora server.
  */
-enum C_RTM_CONNECTION_STATE
+typedef enum _RTM_CONNECTION_STATE
 {
   /**
    * 1: The SDK is disconnected with server.
@@ -791,12 +792,12 @@ enum C_RTM_CONNECTION_STATE
    * 5: The SDK fails to connect to the server or join the channel.
    */
   RTM_CONNECTION_STATE_FAILED = 5,
-};
+} RTM_CONNECTION_STATE;
 
 /**
  * Reasons for connection state change.
  */
-enum C_RTM_CONNECTION_CHANGE_REASON
+typedef enum _RTM_CONNECTION_CHANGE_REASON
 {
   /**
    * 0: The SDK is connecting to the server.
@@ -907,12 +908,12 @@ enum C_RTM_CONNECTION_CHANGE_REASON
    * 10003: User log out Agora RTM system.
    */
   RTM_CONNECTION_CHANGED_PRESENCE_NOT_READY = 10003,
-};
+} RTM_CONNECTION_CHANGE_REASON;
 
 /**
  * RTM channel type.
  */
-enum C_RTM_CHANNEL_TYPE
+typedef enum _RTM_CHANNEL_TYPE
 {
   /**
    * 0: Unknown channel type.
@@ -930,12 +931,12 @@ enum C_RTM_CHANNEL_TYPE
    * 3: User.
    */
   RTM_CHANNEL_TYPE_USER = 3,
-};
+} RTM_CHANNEL_TYPE;
 
 /**
   @brief Message type when user publish message to channel or topic
   */
-enum C_RTM_MESSAGE_TYPE
+typedef enum _RTM_MESSAGE_TYPE
 {
   /**
     0: The binary message.
@@ -945,12 +946,12 @@ enum C_RTM_MESSAGE_TYPE
     1: The ascii message.
     */
   RTM_MESSAGE_TYPE_STRING = 1,
-};
+} RTM_MESSAGE_TYPE;
 
 /**
   @brief Storage type indicate the storage event was triggered by user or channel
   */
-enum C_RTM_STORAGE_TYPE
+typedef enum _RTM_STORAGE_TYPE
 {
   /**
     0: Unknown type.
@@ -964,12 +965,12 @@ enum C_RTM_STORAGE_TYPE
     2: The channel storage event.
     */
   RTM_STORAGE_TYPE_CHANNEL = 2,
-};
+} RTM_STORAGE_TYPE;
 
 /**
  * The storage event type, indicate storage operation
  */
-enum C_RTM_STORAGE_EVENT_TYPE
+typedef enum _RTM_STORAGE_EVENT_TYPE
 {
   /**
     0: Unknown event type.
@@ -991,12 +992,12 @@ enum C_RTM_STORAGE_EVENT_TYPE
     4: Triggered when a remote user remove metadata
     */
   RTM_STORAGE_EVENT_TYPE_REMOVE = 4,
-};
+} RTM_STORAGE_EVENT_TYPE;
 
 /**
  * The lock event type, indicate lock operation
  */
-enum C_RTM_LOCK_EVENT_TYPE
+typedef enum _RTM_LOCK_EVENT_TYPE
 {
   /**
    * 0: Unknown event type
@@ -1027,12 +1028,12 @@ enum C_RTM_LOCK_EVENT_TYPE
    * detect the lock has been acquired and released by others.
    */
   RTM_LOCK_EVENT_TYPE_LOCK_EXPIRED = 6,
-};
+} RTM_LOCK_EVENT_TYPE;
 
 /**
  * The proxy type
  */
-enum C_RTM_PROXY_TYPE
+typedef enum _RTM_PROXY_TYPE
 {
   /**
    * 0: Link without proxy
@@ -1046,12 +1047,12 @@ enum C_RTM_PROXY_TYPE
    * 2: Link with tcp cloud proxy
    */
   RTM_PROXY_TYPE_CLOUD_TCP = 2,
-};
+} RTM_PROXY_TYPE;
 
 /**
   @brief Topic event type
   */
-enum C_RTM_TOPIC_EVENT_TYPE
+typedef enum _RTM_TOPIC_EVENT_TYPE
 {
   /**
    * 0: Unknown event type
@@ -1069,12 +1070,12 @@ enum C_RTM_TOPIC_EVENT_TYPE
    * 3: Triggered when remote user leave a topic
    */
   RTM_TOPIC_EVENT_TYPE_REMOTE_LEAVE_TOPIC = 3,
-};
+} RTM_TOPIC_EVENT_TYPE;
 
 /**
   @brief Presence event type
   */
-enum C_RTM_PRESENCE_EVENT_TYPE
+typedef enum _RTM_PRESENCE_EVENT_TYPE
 {
   /**
    * 0: Unknown event type
@@ -1108,33 +1109,31 @@ enum C_RTM_PRESENCE_EVENT_TYPE
    * 7: Triggered when user joined channel without presence service
    */
   RTM_PRESENCE_EVENT_TYPE_ERROR_OUT_OF_SERVICE = 7,
-};
+} RTM_PRESENCE_EVENT_TYPE;
 
 /**
  * Definition of LogConfiguration
  */
-struct C_RtmLogConfig
+typedef struct _rtm_log_config
 {
   /**
    * The log file path, default is NULL for default log path
    */
-  const char *filePath;
+  const char *file_path;
   /**
    * The log file size, KB , set 1024KB to use default log size
    */
-  uint32_t fileSizeInKB;
+  uint32_t file_size_in_kb;
   /**
    *  The log level, set LOG_LEVEL_INFO to use default log level
    */
-  enum C_RTM_LOG_LEVEL level;
-};
-struct C_RtmLogConfig *C_RtmLogConfig_New();
-void C_RtmLogConfig_Delete(struct C_RtmLogConfig *this_);
+  RTM_LOG_LEVEL level;
+} rtm_log_config;
 
 /**
  * User list.
  */
-struct C_UserList
+typedef struct _user_list
 {
   /**
    * The list of users.
@@ -1143,32 +1142,28 @@ struct C_UserList
   /**
    * The number of users.
    */
-  size_t userCount;
-};
-struct C_UserList *C_UserList_New();
-void C_UserList_Delete(struct C_UserList *this_);
+  size_t user_count;
+} user_list;
 
 /**
   @brief Topic publisher information
   */
-struct C_PublisherInfo
+typedef struct _publisher_info
 {
   /**
    * The publisher user ID
    */
-  const char *publisherUserId;
+  const char *publisher_user_id;
   /**
    * The metadata of the publisher
    */
-  const char *publisherMeta;
-};
-struct C_PublisherInfo *C_PublisherInfo_New();
-void C_PublisherInfo_Delete(struct C_PublisherInfo *this_);
+  const char *publisher_meta;
+} publisher_info;
 
 /**
   @brief Topic information
   */
-struct C_TopicInfo
+typedef struct _topic_info
 {
   /**
    * The name of the topic
@@ -1177,19 +1172,17 @@ struct C_TopicInfo
   /**
    * The publisher array
    */
-  struct C_PublisherInfo *publishers;
+  publisher_info *publishers;
   /**
    * The count of publisher in current topic
    */
-  size_t publisherCount;
-};
-struct C_TopicInfo *C_TopicInfo_New();
-void C_TopicInfo_Delete(struct C_TopicInfo *this_);
+  size_t publisher_count;
+} topic_info;
 
 /**
   @brief User state property
   */
-struct C_StateItem
+typedef struct _state_item
 {
   /**
    * The key of the state item.
@@ -1199,19 +1192,17 @@ struct C_StateItem
    * The value of the state item.
    */
   const char *value;
-};
-struct C_StateItem *C_StateItem_New();
-void C_StateItem_Delete(struct C_StateItem *this_);
+} state_item;
 
 /**
  *  The information of a Lock.
  */
-struct C_LockDetail
+typedef struct _lock_detail
 {
   /**
    * The name of the lock.
    */
-  const char *lockName;
+  const char *lock_name;
   /**
    * The owner of the lock. Only valid when user getLocks or receive LockEvent with RTM_LOCK_EVENT_TYPE_SNAPSHOT
    */
@@ -1220,178 +1211,162 @@ struct C_LockDetail
    * The ttl of the lock.
    */
   uint32_t ttl;
-};
-struct C_LockDetail *C_LockDetail_New();
-void C_LockDetail_Delete(struct C_LockDetail *this_);
+} lock_detail;
 
 /**
  *  The states of user.
  */
-struct C_UserState
+typedef struct _user_state
 {
   /**
    * The user id.
    */
-  const char *userId;
+  const char *user_id;
   /**
    * The user states.
    */
-  const struct C_StateItem *states;
+  const state_item *states;
   /**
    * The count of user states.
    */
-  size_t statesCount;
-};
-struct C_UserState *C_UserState_New();
-void C_UserState_Delete(struct C_UserState *this_);
+  size_t states_count;
+} user_state;
 
 /**
  *  The subscribe option.
  */
-struct C_SubscribeOptions
+typedef struct _subscribe_options
 {
   /**
    * Whether to subscribe channel with message
    */
-  bool withMessage;
+  bool with_message;
   /**
    * Whether to subscribe channel with metadata
    */
-  bool withMetadata;
+  bool with_metadata;
   /**
    * Whether to subscribe channel with user presence
    */
-  bool withPresence;
+  bool with_presence;
   /**
    * Whether to subscribe channel with lock
    */
-  bool withLock;
+  bool with_lock;
 
   /**
    * Whether to subscribe channel in quiet mode
    * Quiet mode means remote user will not receive any notification when we subscribe or
    * unsubscribe or change our presence state
    */
-  bool beQuiet;
-};
-struct C_SubscribeOptions *C_SubscribeOptions_New();
-void C_SubscribeOptions_Delete(struct C_SubscribeOptions *this_);
+  bool be_quiet;
+} subscribe_options;
 
 /**
  *  The channel information.
  */
-struct C_ChannelInfo
+typedef struct _channel_info
 {
   /**
    * The channel which the message was published
    */
-  const char *channelName;
+  const char *channel_name;
   /**
    * Which channel type, RTM_CHANNEL_TYPE_STREAM or RTM_CHANNEL_TYPE_MESSAGE
    */
-  enum C_RTM_CHANNEL_TYPE channelType;
-};
-struct C_ChannelInfo *C_ChannelInfo_New();
-void C_ChannelInfo_Delete(struct C_ChannelInfo *this_);
+  RTM_CHANNEL_TYPE channel_type;
+} channel_info;
 
 /**
  *  The option to query user presence.
  */
-struct C_PresenceOptions
+typedef struct _presence_options
 {
   /**
    * Whether to display user id in query result
    */
-  bool includeUserId;
+  bool include_user_id;
   /**
    * Whether to display user state in query result
    */
-  bool includeState;
+  bool include_state;
   /**
    * The paging object used for pagination.
    */
   const char *page;
-};
-struct C_PresenceOptions *C_PresenceOptions_New();
-void C_PresenceOptions_Delete(struct C_PresenceOptions *this_);
+} presence_options;
 
 /**
  *  The option to query user presence.
  */
-struct C_GetOnlineUsersOptions
+typedef struct _get_online_users_options
 {
   /**
    * Whether to display user id in query result
    */
-  bool includeUserId;
+  bool include_user_id;
   /**
    * Whether to display user state in query result
    */
-  bool includeState;
+  bool include_state;
   /**
    * The paging object used for pagination.
    */
   const char *page;
-};
-struct C_GetOnlineUsersOptions *C_GetOnlineUsersOptions_New();
-void C_GetOnlineUsersOptions_Delete(struct C_GetOnlineUsersOptions *this_);
+} get_online_users_options;
 
 /**
   @brief Publish message option
   */
-struct C_PublishOptions
+typedef struct _publish_options
 {
  /*
   The channel type.
  */
- enum C_RTM_CHANNEL_TYPE channelType;
+ RTM_CHANNEL_TYPE channel_type;
  /**
    The message type.
    */
- enum C_RTM_MESSAGE_TYPE messageType;
+ RTM_MESSAGE_TYPE message_type;
  /**
    The custom type of the message, up to 32 bytes for customize
    */
- const char *customType;
+ const char *custom_type;
  /**
    Whether to store in history, true to enable
    */
-  bool storeInHistory;
-};
-struct C_PublishOptions *C_PublishOptions_New();
-void C_PublishOptions_Delete(struct C_PublishOptions *this_);
+  bool store_in_history;
+} publish_options;
 
 /**
   @brief topic message option
   */
-struct C_TopicMessageOptions
+typedef struct _topic_message_options
 {
   /**
     The message type.
     */
-  enum C_RTM_MESSAGE_TYPE messageType;
+  RTM_MESSAGE_TYPE message_type;
   /**
     The time to calibrate data with media,
     only valid when user join topic with syncWithMedia in stream channel
     */
-  uint64_t sendTs;
+  uint64_t send_ts;
   /**
     The custom type of the message, up to 32 bytes for customize
     */
-  const char *customType;
-};
-struct C_TopicMessageOptions *C_TopicMessageOptions_New();
-void C_TopicMessageOptions_Delete(struct C_TopicMessageOptions *this_);
+  const char *custom_type;
+} topic_message_options;
 
 /**
   @brief Proxy configuration
   */
-struct C_RtmProxyConfig
+typedef struct _rtm_proxy_config
 {
   /**
     The Proxy type.
     */
-  enum C_RTM_PROXY_TYPE proxyType;
+  RTM_PROXY_TYPE proxy_type;
   /**
     The Proxy server address.
     */
@@ -1408,56 +1383,54 @@ struct C_RtmProxyConfig
     The Proxy password.
     */
   const char *password;
-};
-struct C_RtmProxyConfig *C_RtmProxyConfig_New();
-void C_RtmProxyConfig_Delete(struct C_RtmProxyConfig *this_);
+} rtm_proxy_config;
 
 /**
   @brief encryption configuration
   */
-struct C_RtmEncryptionConfig
+typedef struct _rtm_encryption_config
 {
   /**
    * The encryption mode.
    */
-  enum C_RTM_ENCRYPTION_MODE encryptionMode;
+  RTM_ENCRYPTION_MODE encryption_mode;
 
   /**
    * The encryption key in the string format.
    */
-  const char *encryptionKey;
+  const char *encryption_key;
 
   /**
    * The encryption salt.
    */
-  uint8_t encryptionSalt[32];
-};
-struct C_RtmEncryptionConfig *C_RtmEncryptionConfig_New();
-void C_RtmEncryptionConfig_Delete(struct C_RtmEncryptionConfig *this_);
+  uint8_t encryption_salt[32];
+} rtm_encryption_config;
 
 /**
  * @brief Private configuration
  */
-struct C_RtmPrivateConfig {
+typedef struct _rtm_private_config
+{
     /**
      * Rtm service type.
      */
-    enum C_RTM_SERVICE_TYPE serviceType;
+    RTM_SERVICE_TYPE service_type;
     /**
      * Local access point hosts list.
      */
-    const char** accessPointHosts;
+    const char** access_point_hosts;
     /**
      * The count of access point hosts list.
      */
-    size_t accessPointHostsCount;
-};
+    size_t access_point_hosts_count;
+} rtm_private_config;
 
-struct C_HistoryMessage {
+typedef struct _history_message
+{
   /**
    * Message type
    */
-  enum C_RTM_MESSAGE_TYPE messageType;
+  RTM_MESSAGE_TYPE message_type;
   /**
    * The publisher
    */
@@ -1469,23 +1442,17 @@ struct C_HistoryMessage {
   /**
    * The payload length
    */
-  size_t messageLength;
+  size_t message_length;
   /**
    * The custom type of the message
    */
-  const char* customType;
+  const char* custom_type;
   /**
    * Timestamp of the message received by rtm server
    */
   uint64_t timestamp;
-};
-
-#pragma endregion agora::rtm
-
-#pragma endregion agora
+} history_message;
 
 #ifdef __cplusplus
 }
 #endif // __cplusplus
-
-#endif // C_AGORA_RTM_BASE_H
